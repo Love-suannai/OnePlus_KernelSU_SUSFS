@@ -1384,7 +1384,7 @@ runs:
           SUKISU_MAIN_COMMIT_COUNT="$SUKISU_MAIN_COMMIT_COUNT" \
           SUKISU_RELEASE_TAG="$SUKISU_RELEASE_TAG" \
           bash "$GITHUB_WORKSPACE/scripts/ksu_post_setup.sh" "$KSU_FOLDER" sukisu
-          echo "✅ SukiSU-Nova 版本标识已注入 @LingLuo"
+          echo "✅ SukiSU-Nova 版本标识已注入 @酸奶被次掉le"
         fi
 
         # ── Kernel-tree API compatibility for SukiSU-Nova ──
@@ -1526,7 +1526,7 @@ runs:
         # BakaSU 的 REPO_NAME 决定版本名品牌后缀，改写为品牌标识
         if [ -f "$GITHUB_WORKSPACE/scripts/ksu_post_setup.sh" ]; then
           bash "$GITHUB_WORKSPACE/scripts/ksu_post_setup.sh" "$KSU_FOLDER" bakasu
-          echo "✅ BakaSU 版本标识已注入 @LingLuo"
+          echo "✅ BakaSU 版本标识已注入 @酸奶被次掉le"
         fi
         cd KernelSU/kernel
 
@@ -1544,7 +1544,7 @@ runs:
         echo "Add BakaSU Configuration Settings"
         cat >> "$COMMON_KERNEL_FOLDER/arch/arm64/configs/gki_defconfig" <<EOF
         CONFIG_KSU=y
-        CONFIG_KSU_FULL_NAME_FORMAT="%TAG_NAME%-%COMMIT_SHA%@%REPO_NAME%"
+        CONFIG_KSU_FULL_NAME_FORMAT="%TAG_NAME%-酸奶被次掉le."
         EOF
         
         echo "BakaSU" >> "${ARTIFACTS_FOLDER}/${OP_MODEL}_${OP_OS_VERSION}.txt"
@@ -1742,9 +1742,9 @@ runs:
         # 内核完整版本号（KSU_VERSION_FULL，形如 v<tag>-<sha>@<branch>）分支段校准：
         # 工作流以 --detach 检出（master / 管理器对齐提交），rev-parse --abbrev-ref
         # 返回 "HEAD"，管理器「内核完整版本」显示 v1.0.x-xxxx@HEAD。
-        # 与 SukiSU-Nova/BakaSU 一致替换为品牌名 @LingLuo（ksu_post_setup.sh finasu 模式）
+        # 与 SukiSU-Nova/BakaSU 一致替换为品牌名 @酸奶被次掉le（ksu_post_setup.sh finasu 模式）
         bash "$GITHUB_WORKSPACE/scripts/ksu_post_setup.sh" "$KSU_FOLDER" finasu
-        grep -qF 'KSU_VERSION_FULL := v$(if $(KSU_VERSION_TAG),$(KSU_VERSION_TAG),unknown)-$(KSU_VERSION_SHA)@LingLuo' KernelSU/kernel/Kbuild \
+        grep -qF 'KSU_VERSION_FULL := v$(if $(KSU_VERSION_TAG),$(KSU_VERSION_TAG),unknown)-$(KSU_VERSION_SHA)@酸奶被次掉le' KernelSU/kernel/Kbuild \
           || { echo "::error::FinaSU 内核完整版本号分支段替换失败（上游 Kbuild 版本行可能已变化）"; exit 1; }
 
         KSU_COMMIT_SHA=$(git -C KernelSU rev-parse HEAD)
